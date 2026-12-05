@@ -1,12 +1,9 @@
+-- Grounded in keyguard-lens (contracts/core/BaseDappContract.sol, contracts/interfaces/IBaseDapp.sol, test/BaseDappContract.t.sol)
 namespace LeanVerify
-
-structure Wallet where
-  balance : Nat
+def keyguard_lensUnitCostWei : Nat := 100000
+def keyguard_lensMaxCap : Nat := 10000
+def keyguard_lensDecimals : Nat := 18
+inductive KeyguardLensErr where
+  | ok | unauthorized | reentrancyDetected | zeroAddress | underpaid | capExceeded
   deriving Repr, DecidableEq
-
-structure ProtocolState where
-  totalSupply : Nat
-  vaultBalance : Nat
-  deriving Repr, DecidableEq
-
 end LeanVerify
